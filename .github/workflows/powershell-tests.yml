@@ -1,0 +1,36 @@
+name: PowerShell simulation tests
+
+on:
+  push:
+    paths:
+      - 'run_tests.ps1'
+      - 'powershell/**'
+      - '.github/workflows/powershell-tests.yml'
+  pull_request:
+    paths:
+      - 'run_tests.ps1'
+      - 'powershell/**'
+      - '.github/workflows/powershell-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-powershell-5-1:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Windows PowerShell 5.1
+        shell: powershell
+        run: .\run_tests.ps1
+  powershell-7:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PowerShell 7
+        shell: pwsh
+        run: ./run_tests.ps1
