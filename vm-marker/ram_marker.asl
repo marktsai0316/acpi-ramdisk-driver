@@ -5,7 +5,7 @@ DefinitionBlock ("", "SSDT", 2, "RDLAB ", "RDMARK01", 1)
     {
         Device (RDMK)
         {
-            Name (_HID, "RDL0001")
+            Name (_HID, "GBT5566")
             Name (_UID, Zero)
             Name (_CRS, ResourceTemplate ()
             {

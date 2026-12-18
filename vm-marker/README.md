@@ -1,8 +1,8 @@
-# ACPI RAM Disk：VM 預留記憶體唯讀探針
+# ACPI RAM Disk：VM 預留記憶體唯讀驗證
 
 本資料夾可獨立放入原型專案，未修改 Python 模擬程式。實驗鏈：
 OVMF 啟動 EFI App → 動態配置 1 頁 ACPI NVS 並寫入固定 16 bytes →
-安裝修正了位址及 checksum 的 SSDT → Windows PnP 配對 `ACPI\RDL0001` →
+安裝修正了位址及 checksum 的 SSDT → Windows PnP 配對 `ACPI\GBT5566` →
 KMDF 核對唯一的 raw/translated 記憶體資源 → 唯讀比對 marker → 立即解除映射。
 
 ACPI NVS 是本次 VM 實驗的選型，不代表 plan.md 中最終 UEFI 記憶體類型已選定。

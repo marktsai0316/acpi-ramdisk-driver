@@ -20,7 +20,7 @@ ram-marker.sys=1
 %Vendor%=Models,NTamd64.10.0...17763
 
 [Models.NTamd64.10.0...17763]
-%Device%=Install,ACPI\RDL0001
+%Device%=Install,ACPI\GBT5566
 
 [Install.NT]
 CopyFiles=DriverCopy

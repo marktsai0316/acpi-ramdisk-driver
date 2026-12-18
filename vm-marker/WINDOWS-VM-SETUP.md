@@ -1,6 +1,6 @@
 # 在原生 Ubuntu 或 WSL2 建立 Windows 11 測試 VM
 
-本指南建立一台可供 [ACPI RAM Disk 唯讀探針](README.md) 使用的 Windows 11 x64 客體。兩條路線都使用 **QEMU、OVMF（UEFI）、虛擬 TPM 2.0、獨立虛擬磁碟**。建議先用原生 Ubuntu；若手邊只有 Windows 主機，先檢查 WSL2 能不能使用 KVM。
+本指南建立一台可供 [ACPI RAM Disk 唯讀驗證](README.md) 使用的 Windows 11 x64 客體。兩條路線都使用 **QEMU、OVMF（UEFI）、虛擬 TPM 2.0、獨立虛擬磁碟**。建議先用原生 Ubuntu；若手邊只有 Windows 主機，先檢查 WSL2 能不能使用 KVM。
 
 ## 1. 依主機選擇路線
 
@@ -64,7 +64,7 @@ virt-manager -c qemu:///system
 4. 開始安裝。完成後卸載 ISO，將客體完整關機，再從虛擬磁碟冷開機一次。在客體執行 `msinfo32` 確認「BIOS 模式」為 UEFI，再執行 `tpm.msc` 確認 TPM 規格版本 2.0。
 5. 保留可還原的乾淨基準。若 VM 設定不支援快照，關機後做離線備份，包含虛擬磁碟、VM 設定、UEFI NVRAM 和 vTPM 狀態。
 
-## 3. 接上唯讀探針
+## 3. 接上唯讀驗證
 
 Windows 能冷開機只代表 **VM 建置完成**，不代表探針通過。接著依 [探針 README](README.md#windows-vm-驗收待實跑) 準備測試 FAT 磁碟、符合測試韌體簽章政策的 EFI App、已簽署的 KMDF 測試套件，以及 WinDbg。
 

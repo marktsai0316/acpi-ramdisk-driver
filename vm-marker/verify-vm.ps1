@@ -7,12 +7,12 @@ param(
 $ErrorActionPreference = "Stop"
 $log = Get-Content -LiteralPath $BootLog -Raw
 if ([string]::IsNullOrWhiteSpace($log)) { throw "WinDbg 日誌為空" }
-$probe = @(Get-PnpDevice -PresentOnly | Where-Object InstanceId -like 'ACPI\RDL0001\*')
+$probe = @(Get-PnpDevice -PresentOnly | Where-Object InstanceId -like 'ACPI\GBT5566\*')
 $lines = @($log -split '\r?\n' | Where-Object { $_ -match '^RDMARK: ' })
 if ($Mode -eq 'NoTable') {
     if ($probe.Count -ne 0 -or $lines.Count -ne 0) { throw "無 SSDT 組不應有裝置或探針日誌" }
 } else {
-    if ($probe.Count -ne 1) { throw "應恰有一個 ACPI\RDL0001 裝置" }
+    if ($probe.Count -ne 1) { throw "應恰有一個 ACPI\GBT5566 裝置" }
     $service = (Get-PnpDeviceProperty -InstanceId $probe[0].InstanceId -KeyName 'DEVPKEY_Device_Service').Data
     if ($service -ne 'RamMarker') { throw "裝置未綁定 RamMarker" }
     $problem = (Get-PnpDeviceProperty -InstanceId $probe[0].InstanceId -KeyName 'DEVPKEY_Device_ProblemCode').Data
