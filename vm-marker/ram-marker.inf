@@ -1,0 +1,50 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Vendor%
+CatalogFile=ram-marker.cat
+DriverVer=12/18/2026,0.1.0.0
+PnpLockdown=1
+
+[DestinationDirs]
+DriverCopy=13
+
+[SourceDisksNames]
+1=%Disk%,,,
+
+[SourceDisksFiles]
+ram-marker.sys=1
+
+[Manufacturer]
+%Vendor%=Models,NTamd64.10.0...17763
+
+[Models.NTamd64.10.0...17763]
+%Device%=Install,ACPI\RDL0001
+
+[Install.NT]
+CopyFiles=DriverCopy
+
+[DriverCopy]
+ram-marker.sys
+
+[Install.NT.Services]
+AddService=RamMarker,0x00000002,Service
+
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\ram-marker.sys
+
+[Install.NT.Wdf]
+KmdfService=RamMarker,Kmdf
+
+[Kmdf]
+KmdfLibraryVersion=1.33
+
+[Strings]
+Vendor="RAM Disk VM Lab"
+Device="RAM Disk VM Marker Probe"
+Disk="RAM Disk VM Marker Package"
