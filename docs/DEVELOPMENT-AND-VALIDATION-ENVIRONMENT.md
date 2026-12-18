@@ -60,15 +60,16 @@
 
 ### 請小華建立 VM 時要提供什麼
 
-不用先教小華怎麼架。給出下面三項，小華會依主機條件決定虛擬化工具、VM 規格和安裝順序。
+不用先教小華怎麼架。指定宿主、測試用途、Windows 安裝來源和允許的範圍即可。若已說明要用剛連上的 Linux 主機，就不用重複提供主機名稱。CPU、RAM、虛擬磁碟大小和安裝順序，可由小華依主機條件規劃。
 
 | 要提供的資訊 | 範例 |
 | --- | --- |
-| 用哪台主機 | 指定已連線的原生 Ubuntu 主機，避免選錯機器。 |
+| 用哪台主機 | 指定已連線的原生 Ubuntu 主機，或說「用剛連上的 Linux 主機」。 |
 | VM 要測什麼 | 一般 Windows App 相容性，或需要 QEMU／OVMF 的 `GBT5566` 驗收。 |
-| 允許做到哪一步 | 先只讀檢查；安裝套件、改主機設定、重開機或使用付費資源前另行確認。 |
+| Windows 安裝來源 | 提供已下載的 [Microsoft 官方 ISO](https://www.microsoft.com/software-download/windows11) 路徑；若用途符合條款，也可指定 [Windows 11 Enterprise 90 天評估版](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise)。 |
+| 允許做到哪一步 | 例如先唯讀檢查；安裝套件、改主機設定、重開機或使用付費資源前另行確認。 |
 
-> 用這台 Linux 主機建立 Windows 11 測試 VM，要能跑 `GBT5566` 的 QEMU／OVMF 驗收。先唯讀檢查 KVM、記憶體和磁碟；需要安裝套件或變更主機設定前先問我。
+> 用剛連上的 Linux 主機建 Windows 11 測試 VM，跑 `GBT5566` 的 QEMU／OVMF 驗收。若符合評估版條款，使用 Microsoft 官方 90 天評估版。先唯讀檢查 KVM、記憶體和磁碟；需要安裝套件或改主機設定前先問我。
 
 需要接受 Windows 授權條款、登入 Microsoft 帳號或輸入產品金鑰時，由使用者在安裝畫面處理，不用把帳密或金鑰貼在聊天裡。
 
